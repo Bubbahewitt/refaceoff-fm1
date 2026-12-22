@@ -14,7 +14,13 @@ static void sloop_splash(void)
             cv_px[2*i]=swap16(logo_pal[pair>>4]);
             cv_px[2*i+1]=swap16(logo_pal[pair&15]);
         }
-        if (band) {
+        if (band && peach_frames) {
+            const char *line = peach_on ? "I can eat a peach for hours" : "Back to the original mix";
+            const char *label = peach_on ? "PEACH ON" : "PEACH OFF";
+            cv_rect(0,15,240,3,red);
+            cv_text((240-text_w(&FONT_L,label))/2,33,&FONT_L,label,EP_GOLD);
+            cv_text((240-text_w(&FONT_S,line))/2,79,&FONT_S,line,C_WHITE);
+        } else if (band) {
             cv_rect(0,15,120,3,EP_MINT);
             cv_rect(120,15,120,3,red);
             int x=(240-text_w(&FONT_L,STATION_NAME))/2;

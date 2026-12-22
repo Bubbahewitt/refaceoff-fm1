@@ -6,12 +6,13 @@ enum {
     TP_WARP = 16, TP_DRIVE, TP_FLUTTER, TP_DRIFT,
     TP_FREEZE, TP_SCATTER, TP_MIRROR, TP_FIFTH,
     TP_SWAY, TP_PRISM, TP_CHIME, TP_DUCK,
-    TP_GHOST, TP_BLOOM, TP_MEMORY, TP_CHAOS
+    TP_GHOST, TP_BLOOM, TP_MEMORY, TP_CHAOS, TP_PEACH
 };
 static const char *const TAPE_KEYS[16] = {
     "warble", "drive", "flutter", "drift", "freeze", "scatter", "mirror", "fifth",
     "sway", "prism", "chime", "duck", "ghost", "bloom", "memory", "chaos"
 };
+static volatile uint8_t peach_on;
 static volatile uint8_t tape_bank = 1, tape_knob[4] = {100, 50, 100, 0};
 
 typedef struct {
@@ -57,6 +58,14 @@ static void tp_next(int32_t id)
         delay = 96u + (uint32_t)move * 24u;
         pan = pan / 2;
         break;
+    case TP_PEACH: {
+        /* Crossfade random octaves, fifths and slightly detuned unison. */
+        static const uint32_t pitch[] = {32768, 65536, 98304, 131072};
+        step = pitch[(r >> 20) & 3u] + ((r >> 8) & 511u) - 256u;
+        delay = 2u * hop + 128u;
+        pan = ((int32_t)(r & 255u) - 128) * 72;
+        break;
+    }
     case TP_FIFTH:                                   /* just fifth above the live notes */
         step = 98304u;
         delay = 2u * hop + (uint32_t)move * 42u;
@@ -85,6 +94,8 @@ static void tp_next(int32_t id)
         break;
     }
     }
+    /* Peach always starts 2 hops + 128 back. Even a 2x head with
+     * detune stays behind the writer for the entire overlap. */
     uint32_t near = (step == 131072u || step == 98304u) ? 2u * hop + 4u : 4u;
     uint32_t far = PUNCH_N - 4u - (step == 0u - 65536u ? 4u * hop : step == 32768u ? hop : 0u);
     if (delay < near) delay = near;
@@ -97,7 +108,7 @@ static void tp_next(int32_t id)
 /* Compensate the soft clipper's increasing input gain at control rate. */
 static inline int32_t tp_drive_trim(void)
 {
-    return 24576 * 256 / (256 + 10 * (tape.motion >> 8));
+    return 24576 * 256 / (512 + 14 * (tape.motion >> 8));
 }
 
 static void tp_start(int32_t id, uint32_t beat)
@@ -161,17 +172,17 @@ static void tp_sample(int32_t id, int32_t x, int32_t y, int32_t *wl, int32_t *wr
         if (!(t & (fast ? 2047u : 8191u)))
             tape.target = ((int32_t)(noise32(&tape.seed) >> 16) - 32768) * (move + 12);
         tape.slew += (tape.target - tape.slew) >> (fast ? 9 : 12);
-        punch.lfo += fast ? 840000u : 51000u;
+        punch.lfo += fast ? 1080000u : 94000u;
         int32_t swing = sine_i(punch.lfo) * (move + 12);
-        int32_t d = fast ? (swing >> 2) + (tape.slew >> 2) : swing * 2 + tape.slew;
-        uint32_t p = (w - (fast ? 64u : 260u)) << 16;
+        int32_t d = fast ? (swing >> 1) + (tape.slew >> 1) : swing * 3 + tape.slew;
+        uint32_t p = (w - (fast ? 96u : 320u)) << 16;
         l = ring_q16(p - (uint32_t)d);
         if (id == TP_DRIFT) {
             r = ring_q16(p + (uint32_t)d - (170u << 16));
-            *wl = (x * 3 + l * 2) >> 2;
-            *wr = (y * 3 + r * 2) >> 2;
+            *wl = (x + l * 3) >> 2;
+            *wr = (y + r * 3) >> 2;
         } else {
-            int32_t drop = fast ? clamp((tape.slew - 500000) >> 7, 0, 19000) : 0;
+            int32_t drop = fast ? clamp((tape.slew - 180000) >> 5, 0, 24000) : 0;
             l = (mulq15(softclip(l), 32767 - drop) * 7) >> 3;
             *wl = l + (x >> 3);
             *wr = l + (y >> 3);
@@ -179,7 +190,7 @@ static void tp_sample(int32_t id, int32_t x, int32_t y, int32_t *wl, int32_t *wr
         break;
     }
     case TP_DRIVE: {
-        int32_t gain = 256 + 14 * move;
+        int32_t gain = 768 + 38 * move;
         *wl = mulq15(softclip((clamp(x, -262144, 262143) * gain) >> 8), tape.trim) + (x >> 2);
         *wr = mulq15(softclip((clamp(y, -262144, 262143) * gain) >> 8), tape.trim) + (y >> 2);
         break;
@@ -241,7 +252,8 @@ static void tp_sample(int32_t id, int32_t x, int32_t y, int32_t *wl, int32_t *wr
     default: {
         tp_grains(id, &l, &r);
         int32_t dry = 5, wet = 12;
-        if (id == TP_BLOOM) {
+        if (id == TP_PEACH) { dry = 6; wet = 9; }
+        else if (id == TP_BLOOM) {
             if (tape.level < 32768) tape.level += 2;
             l = mulq15(l, tape.level);
             r = mulq15(r, tape.level);

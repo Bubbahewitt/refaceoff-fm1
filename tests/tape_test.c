@@ -175,6 +175,27 @@ int main(int argc, char **argv)
             audition(key, tempi[t], 1, 1);
         }
     }
+    /* The hidden voice yields to normal punches and returns on release. */
+    reset_punch(1, 120);
+    int32_t l[CTL],r[CTL];
+    unsigned rates=0, prev=0;
+    for(unsigned j=0;j<5000;j++) {
+        feed(j*CTL,l,r);
+        if(j==1100) peach_on=1;
+        if(j==3000) punch.req=0;
+        if(j==3100) punch.req=-1;
+        if(j==4500) peach_on=0;
+        punch_process(l,r,CTL);
+        if(j>1105 && j<3000) {
+            assert(punch.cur==TP_PEACH);
+            if(tape.b.step!=prev) rates++;
+            prev=tape.b.step;
+        }
+        if(j==3050) assert(punch.cur==TP_WARP);
+        if(j==3400) assert(punch.cur==TP_PEACH);
+        for(unsigned i=0;i<CTL;i++)assert(abs(l[i])<1000000 && abs(r[i])<1000000);
+    }
+    assert(rates>4 && punch.cur==-1 && !punch.g);
     switches();
     splice_check();
     puts("TAPE 16/16, 4 tempos, zero mix, release, switches, long hold, new TAPE keys distinct from PUNCH PASS");

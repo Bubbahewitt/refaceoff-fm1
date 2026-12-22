@@ -1440,6 +1440,8 @@ UI_SMALL static void ui_timers(void)
 static void vis_draw(void);                     /* ui_vis.c */
 static int vis_shown(void);
 static uint8_t vis_on, vis_shown_last, vis_name_t;   /* the visualiser (ui_vis.c): on, drawn last frame, its name's time */
+static uint8_t peach_frames;
+static void sloop_splash(void);
 UI_SMALL static void ui_draw(void)
 {
     ui.frame++;
@@ -1453,6 +1455,14 @@ UI_SMALL static void ui_draw(void)
         page_entered();
     }
     pads_tick();
+    if (peach_frames) {
+        if (fm1_in.buttons || ui.menu || ui.layer != LY_PLAY) peach_frames = 1;
+        if (peach_frames == 72) sloop_splash();
+        ui_timers();
+        if (--peach_frames) return;
+        lcd_fill(0,0,240,240,C_BLACK);
+        ui.force = 1;
+    }
     if (rec_go) {                                       /* the take started: say so */
         rec_go = 0;
         ui_message("RECORDING");

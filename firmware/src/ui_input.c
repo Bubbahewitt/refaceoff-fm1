@@ -803,7 +803,7 @@ UI_SMALL static uint32_t btn_hold(uint32_t *t0, uint32_t label, uint32_t now, in
 static struct {
     uint32_t at, activity;
     uint8_t ready, home, page, last_fx;
-} fx_pair;
+} fx_pair, glo_pair;
 
 UI_SMALL static void fx_page_tap(uint32_t duration)
 {
@@ -864,9 +864,27 @@ UI_SMALL static void layer_tap(uint32_t layer, uint32_t duration)
     case LY_SCALE:
         open_family(FAM_SCL);
         break;
-    case LY_MIX:
+    case LY_MIX: {
+        int quick = duration < 240u && !fm1_in.buttons && ly_lock == LY_PLAY;
+        if (quick && glo_pair.ready && !ui.home && cur_page()->fam == FAM_GLO) {
+            glo_pair.ready = 0;
+            ui.home = glo_pair.home;
+            ui.page = glo_pair.page;
+            ui.fam_last[FAM_GLO] = glo_pair.last_fx;
+            page_entered();
+            peach_on ^= 1u;
+            peach_frames = 72;
+            ui.force = 1;
+            break;
+        }
+        glo_pair.ready = (uint8_t)quick;
+        glo_pair.at = fm1_ms;
+        glo_pair.home = ui.home;
+        glo_pair.page = ui.page;
+        glo_pair.last_fx = ui.fam_last[FAM_GLO];
         open_family(FAM_GLO);
         break;
+    }
     case LY_SONG:                                         /* SAVE tapped: TRACKS -> the song, else the SAVE pages */
         if (CLIPPER_SYNTH)
             open_family(FAM_SAVE);                        /* (Clipper: no song: the SAVE pages) */
@@ -1153,12 +1171,15 @@ UI_SMALL static void ui_input(void)
     enc_hold = 0;                                       /* (panel.c: every knob readable again this pass) */
     /* A knob turn updates ui_input_ms after this point. It or a different
      * button/key between taps means the first tap was an ordinary edit. */
+    if (glo_pair.ready && (fm1_ms - glo_pair.at > 380u || ui_input_ms != glo_pair.activity ||
+                          notes || (pressed & ~ly_bit[LY_MIX]) || ui.menu || ui.confirm || ly_lock != LY_PLAY))
+        glo_pair.ready = 0;
     if (fx_pair.ready && (fm1_ms - fx_pair.at > 330u || ui_input_ms != fx_pair.activity ||
                           notes || (pressed & ~ly_bit[LY_FX]) || ui.menu || ui.confirm || ly_lock != LY_PLAY))
         fx_pair.ready = 0;
     if (pressed || notes)
         ui_input_ms = fm1_ms;
-    fx_pair.activity = ui_input_ms;
+    glo_pair.activity = fx_pair.activity = ui_input_ms;
     fm6_poll();                                         /* FM6: PTCH turned -> its patch */
     if (home == BT_HOLD) {                              /* HOME held: open the menu, or leave it */
 #if CLIPPER_SYNTH && (KP_KLIB_COUNT || EP_ONLY)

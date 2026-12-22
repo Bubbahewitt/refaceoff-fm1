@@ -146,6 +146,7 @@ static void punch_process(int32_t *l, int32_t *r, uint32_t n)
     uint32_t i;
     int32_t want = punch.req;
     if (want >= 0 && tape_bank) want += 16;
+    if (want < 0 && peach_on) want = TP_PEACH;
     uint32_t beat, step, echo_d;
     tsvf_t c1, c2;
     if (punch.cur < 0 && want < 0 && !punch.splice) {                   /* idle: only the ring */

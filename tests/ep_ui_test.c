@@ -76,7 +76,7 @@ int main(int argc, char **argv)
     go_home();
     frames(3);
     snap("ep-home");
-    check(!strcmp(STATION_VERSION, "0.5.0") && !strcmp(STATION_NAME, "(Re)FACE OFF"), "(Re)FACE OFF version");
+    check(!strcmp(STATION_VERSION, "0.5.1") && !strcmp(STATION_NAME, "(Re)FACE OFF"), "(Re)FACE OFF version");
     check(ui.home && playing(0) && TSEL->p[P_VOICE] == V_POLY, "Clean boot enters Classic EP in poly mode");
     check(TSEL->p[P_REV] > 0 && !TSEL->p[P_DLY] && !TSEL->p[P_CHOR], "Classic reverb on, delay and chorus off");
     check(!KP_KLIB_COUNT && !KP_IMPORTED_COUNT && !up_count() && NBANK == 59, "59 factory sounds and no imported banks");
@@ -353,6 +353,19 @@ int main(int argc, char **argv)
     edges_btn |= BT(B_FX);frame();
     release(B_FX);frames(3);
     check(ui.home && ly_lock==LY_PLAY,"A late FX edge unlocks without reopening the FX editor");
+    tap(B_GLO);frames(4);
+    check(!peach_on && cur_fam()==FAM_GLO,"Single GLO keeps global settings");
+    tap(B_GLO);frames(5);snap("peach");
+    check(ui.home && peach_on && punch.cur==TP_PEACH && peach_frames,"Double GLO toggles Peach and shows quote");
+    tap(B_GLO);frames(4);tap(B_GLO);frames(5);
+    check(!peach_on && punch.cur<0 && ui.home,"Double GLO returns to dry");
+    tape_bank=1;
+    tap(B_FX);frames(4);tap(B_FX);frames(4);
+    for(int i=0;i<4;i++){
+        fm1_in.notes=1u<<key_of_white(i);frames(5);
+        check(punch.req==i && punch.cur==16+i && punch.g==32767 && tape.mix>0,"First row locked TAPE key reaches full wet gain");
+        fm1_in.notes=0;frames(6);
+    }
     printf("Failures %d\n", fails);
     return fails != 0;
 }
