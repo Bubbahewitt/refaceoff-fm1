@@ -2,6 +2,10 @@
 
 **[Install 0.4.0 in Chrome](https://bubbahewitt.github.io/refaceoff-fm1/)** · [Controls](CONTROLS.md) · [Downloads and demos](https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.4.0) · [Credits](CREDITS.md)
 
+![Four reface keyboards plus an Omnichord plus CHOMPI and Chase Bliss effects](docs/images/mashup.webp)
+
+Our FM-1 mashup takes inspiration from the [Yamaha reface series](https://usa.yamaha.com/musical-instruments/keyboards/products/synthesizers/reface/), Suzuki Omnichord, [CHOMPI](https://www.chompiclub.com/opensource) and Chase Bliss pedals.
+
 Five instruments, 59 sounds and two banks of live punch-in effects. Start on Classic EP, loop a chord progression, then catch the last chord with Freeze and play over it.
 
 ![The boot logo, Classic EP, Tonewheel, Glass EP, Synth Brass and Chord Harp on the FM-1 display](docs/images/station.png)
