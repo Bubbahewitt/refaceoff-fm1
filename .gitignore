@@ -1,0 +1,14 @@
+/build/
+/dist/
+/backups/
+/.venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.fwsc
+*.syx
+*.bin
+*.log
+*.key
+/assets/logo/
+!docs/firmware/ReFACE-OFF-0.4.0-HARDWARE.fwsc
