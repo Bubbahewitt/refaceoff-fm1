@@ -2,6 +2,16 @@
  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments */
 /* Engine table: order = PRESETS browsing order (and the engine numbers of the editor protocol). */
 #include "dsp.c"
+
+/* Quiet fresh contacts without restarting the fade on a live retrigger.
+ * YC and FMX keep oscillator state outside voice_t. Q14 smoothstep, 128 samples. */
+static inline int32_t contact_gain(voice_t *v, int32_t gain)
+{
+    if (v->s[2] >= 128) return gain;
+    int32_t q = v->s[2]++ * 128;
+    int32_t weight = ((q*q >> 14) * (49152 - 2*q)) >> 14;
+    return (gain * weight) >> 14;
+}
 /* SLOOP 2.5: the big per-part state of GRAIN, FM6 and PHYS shares one arena per synth part (a part plays one
  * engine at a time: on a switch the old engine fades out, its voices end, then the new one starts, voice.c
  * engine_block). The first engine to ask for it after another one gets it cleared, as at power-on. */

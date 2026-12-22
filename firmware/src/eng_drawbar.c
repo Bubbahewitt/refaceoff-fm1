@@ -29,7 +29,7 @@
  * Cost: per sample and partial one table lookup and a multiply-add (a gain ramp only for the
  * partials whose gain moved: percussion, rotary, knobs); the bar levels, the rotor and the
  * percussion run once per block. State: the per-track rotor and bar gains (drw_trk) and the
- * per-voice phases / gains (drw_vc) live here, indexed by part and voice; voice_t is unused. */
+ * per-voice phases / gains (drw_vc) live here, indexed by part and voice; voice_t tracks the strike ramp. */
 #define DRW_NP 9                 /* partials */
 #define DRW_FOLD 584366000u      /* ~6 kHz as a phase increment: partials above fold down an octave */
 #define DRW_XOVER 77915000u      /* ~800 Hz: below the low rotor, above the high rotor */
@@ -146,7 +146,8 @@ static void drawbar_block(track_t *t)
     T->pk = perc ? (int32_t)(3u + ((perc - 1u) & 1u)) : DRW_NP;   /* 2ND: 4', 3RD: 2 2/3' */
     T->plev = perc == 3u || perc == 4u ? 12000 : 24000;
     T->pdec = perc >= 5u ? 65457u : 65219u;             /* tau 0.6 s / 0.15 s */
-    T->clk = p[P_E0]==0 ? 6500 : 2900;
+    /* Keep pitched percussion, omit the contact burst at both edges. */
+    T->clk = (p[P_E0]==0 || p[P_E0]==3) ? 0 : 2900;
     T->dg = 0; /* drive is the post-sum distortion, shared with FX */
     /* rotors: each speed eases to its target (high rotor tau ~0.37 s, low ~1.5 s) */
     for (k = 0; k < 2u; k++) {
@@ -180,6 +181,7 @@ static void drawbar_note_on(track_t *t, voice_t *v)
         V->nz = 0x13579BDF + (int32_t)vi;
         V->init = 1;
     }
+    v->s[2] = (!v->env_out && (t->p[P_E0]==0 || t->p[P_E0]==3)) ? 0 : 128;
     V->perc = held ? 0 : 32767;
     V->clk = 32767;
     V->hp = 0;
@@ -257,7 +259,7 @@ static void drawbar_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, con
             acc[i] = (softclip((acc[i] * dg) >> 9) * dcomp) >> 8;
     }
     for (i = 0; i < n; i++)                             /* acc: Q15 with headroom to 4.0 */
-        out[i] += mulq15(mulq15(acc[i] >> 1, amp_at(m, i)), VOICE_FS) * 2;
+        out[i] += mulq15(mulq15(acc[i] >> 1, contact_gain(v, amp_at(m, i))), VOICE_FS) * 2;
 }
 
 /* Model, bars 1–6, percussion, bars 7–9, rotary. */

@@ -25,3 +25,5 @@ for suite in punch tape hold_rec live_take; do
 done
 cc -O1 -w -Itests -Ibuild/gen -Ifirmware/src -Ifirmware/hal tests/ep_release_test.c -lm -o build/release
 build/release build/ep-release.wav
+cc -O1 -w -Itests -Ibuild/gen -Ifirmware/src -Ifirmware/hal tests/contact_test.c -lm -o build/contact
+build/contact build/contact.wav

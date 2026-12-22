@@ -2,7 +2,7 @@
 
 [Installer](https://bubbahewitt.github.io/refaceoff-fm1/) · [Pick an instrument](#pick-an-instrument) · [CP](#cp-keys) · [YC](#yc-organ) · [DX](#dx-synth) · [CS](#cs-synth) · [OM](#om-chord-harp) · [Wheels and sustain](#performance-controls)
 
-## Punch-ins in the 0.5.1 preview
+## Punch-ins in the 0.5.2 preview
 
 **Double-tap FX** to leave the punch-in page open. Look for **LOCK** in the corner. Hold a white key for an effect and let go to fade back to the clean mix. Tap **FX** or **HOME** once to unlock and return to your previous page. PLAY and REC still work with the page locked.
 

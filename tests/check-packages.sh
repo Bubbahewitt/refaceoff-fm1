@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p build
-current=dist/ReFACE-OFF-0.5.1-HARDWARE.fwsc
+current=dist/ReFACE-OFF-0.5.2-HARDWARE.fwsc
 previous=${1:-$current}
 cc -O2 tests/ota_test.c -o build/ota
 cc -O2 tests/ldr_test.c -o build/ldr

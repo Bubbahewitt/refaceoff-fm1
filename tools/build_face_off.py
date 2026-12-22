@@ -20,7 +20,7 @@ sys.dont_write_bytecode = True
 import build as fw
 
 DIST = fw.SRC / "dist"
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 HEADERS = (
     "felucca_drumkits.h", "felucca_fm6.h", "felucca_font.h", "felucca_icons.h",
     "felucca_samples.h", "felucca_tables.h", "felucca_wavetables.h",

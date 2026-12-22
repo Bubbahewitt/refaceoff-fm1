@@ -94,7 +94,7 @@ static const fmx_patch_t FMX_FACTORY[FMX_NFACTORY] = {
         {{0},{0,20},{0,0,20},{0,0,0,20}}, {100}, 2,64,0,89,"RUBBER"},
     {{OP(0,0,1,0,126,0,37,17,23,38,20), OP(0,0,1,0,91,0,27,11,23,75,20), OP(0,0,3,0,89,0,27,11,23,75,20), OP(0,0,4,0,87,0,27,11,23,75,20), NOOP, NOOP},
         {{0},{0,8},{0,0,8},{0,0,0,8}}, {100}, 4,64,0,89,"MUTE BASS"},
-    {{OP(0,0,1,0,126,0,53,38,21,38,20), OP(0,0,1,0,111,0,39,25,21,75,20), OP(0,0,5,0,109,0,39,25,21,75,20), OP(0,0,9,0,107,0,39,25,21,75,20), NOOP, NOOP},
+    {{OP(0,0,1,0,126,0,53,38,21,38,20), OP(0,0,1,0,111,0,39,25,21,75,20), OP(0,0,5,0,105,16,39,25,21,75,20), OP(0,0,9,0,100,19,39,25,21,75,20), NOOP, NOOP},
         {{0},{0,34},{0,0,34},{0,0,0,34}}, {100}, 5,64,0,89,"FM SLAP"},
     {{OP(0,0,1,0,126,18,67,108,39,38,20), OP(0,0,2,0,120,18,67,108,39,38,20), OP(0,0,1,0,96,9,50,72,39,75,20), OP(0,0,2,0,94,9,50,72,39,75,20), NOOP, NOOP},
         {{0},{0,14},{0,0,14},{0,0,0,14}}, {100}, 8,64,0,89,"SKY BRASS"},
@@ -398,6 +398,7 @@ static void fmx_note_on(track_t *t, voice_t *v)
         fmx_block(t);                                /* (the patch of its sound: a note can come before a block) */
     if (!x->live || (!v->env && !v->env_out)) {      /* a fresh voice: from rest; a retrigger keeps its phases (a voice
                                                       * given up, voice.c voice_kill, ended without fmx_done: as FM6) */
+        v->s[2] = t->p[P_E0] == 7 ? 0 : 128; /* FM SLAP */
         memset(x, 0, sizeof *x);
         x->rnd = 0x9E3779B9u * ((uint32_t)v->note + 1u);
     }
@@ -563,7 +564,7 @@ static void fmx_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const v
         s = (s * pt->level) >> 8;                    /* (level 100: ~0.4: two carriers at full stay in range) */
         if (s > 20000 || s < -20000)
             s = soft_knee(s, 20000);
-        out[i] += mulq15(mulq15(s << 1, amp_at(m, i)), VOICE_FS) << 1;
+        out[i] += mulq15(mulq15(s << 1, contact_gain(v, amp_at(m, i))), VOICE_FS) << 1;
     }
 }
 

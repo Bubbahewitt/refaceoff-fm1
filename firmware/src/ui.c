@@ -7,7 +7,7 @@
 #endif
 #if EP_ONLY
 #define STATION_NAME "(Re)FACE OFF"
-#define STATION_RELEASE "0.5.1"
+#define STATION_RELEASE "0.5.2"
 #else
 #define STATION_NAME "BGK STATION"
 #define STATION_RELEASE "0.0.24"
