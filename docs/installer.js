@@ -84,12 +84,12 @@ connect.addEventListener("click", async () => {
     updater = new Updater(access);
     display("busy", "Checking FM-1", "Looking for one compatible device over USB MIDI.");
     const found = await updater.inspect();
-    display("busy", "Checking hardware file", "Verifying the 0.4.0 download before installation.");
+    display("busy", "Checking hardware file", "Verifying the 0.5.2 download before installation.");
     image = await download();
     device = found;
     access.onstatechange = checkPorts;
     const action = device.resume ? "Resume" : device.id === PRODUCT ? "Reinstall" : "Install";
-    install.textContent = action + " 0.4.0";
+    install.textContent = action + " 0.5.2";
     display("ready", device.id + " · File verified",
       (device.resume ? "Compatible update mode detected. " :
        device.id === PRODUCT ? "This FM-1 already reports the target ID. " : "") +
@@ -134,7 +134,7 @@ install.addEventListener("click", async () => {
   try {
     const id = await updater.install(device, image, step);
     reset();
-    display("done", "Installed · " + id, "The FM-1 restarted with (Re)FACE OFF 0.4.0. You can unplug it now. Turn ALGORITHM on HOME to choose an instrument.");
+    display("done", "Installed · " + id, "The FM-1 restarted with (Re)FACE OFF 0.5.2. You can unplug it now. Turn ALGORITHM on HOME to choose an instrument.");
   } catch (error) { failed(error); }
 });
 

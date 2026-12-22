@@ -1,6 +1,6 @@
 # (Re)FACE OFF · M-VAVE FM-1
 
-**[Install 0.4.0 in Chrome](https://bubbahewitt.github.io/refaceoff-fm1/)** · [Controls](CONTROLS.md) · [Downloads and demos](https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.4.0) · [Credits](CREDITS.md)
+**[Install 0.5.2 in Chrome](https://bubbahewitt.github.io/refaceoff-fm1/)** · [Controls](CONTROLS.md) · [Downloads and demos](https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.5.2) · [Credits](CREDITS.md)
 
 ![Yamaha reface-inspired CP, YC, DX and CS tabs + Omnichord + CHOMPI and Chase Bliss-inspired punch-in effects](docs/images/inspirations.png)
 
@@ -12,15 +12,15 @@ Five instruments, 59 sounds and two banks of live punch-in effects. Start on Cla
 
 1. Back up important patterns and sounds. Switching firmware can overwrite saved data. BGK uses a different save format and overlapping storage.
 2. Open the [installer](https://bubbahewitt.github.io/refaceoff-fm1/) in desktop Chrome. Close other MIDI apps and connect one powered FM-1 with a USB data cable.
-3. Choose **Connect FM-1** and allow MIDI access. Check the detected ID, then choose **Install 0.4.0**. Keep USB and power connected and the tab open through both restarts.
+3. Choose **Connect FM-1** and allow MIDI access. Check the detected ID, then choose **Install 0.5.2**. Keep USB and power connected and the tab open through both restarts.
 
-The page checks the hardware package and looks for `FM-1_940` after reboot. The port can appear as Clipper or Felucca Update. If a transfer stops, wait for the error, then reconnect to check for **Resume**. Update and recovery were tested with simulated hardware. This release still needs a physical installation test.
+The page checks the hardware package and looks for `FM-1_952` after reboot. The port can appear as Clipper or Felucca Update. If a transfer stops, wait for the error, then reconnect to check for **Resume**. Update and recovery were tested with simulated hardware. This release still needs a physical installation test.
 
 | File | Use |
 | --- | --- |
-| [Hardware 0.4.0](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/ReFACE-OFF-0.4.0-HARDWARE.fwsc) | M-VAVE FM-1 only. The Chrome installer already includes this file. |
-| [Emulator 0.4.0](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/ReFACE-OFF-0.4.0-EMU-ONLY.fwsc) | In [FM1-EMU](https://joakimeriksson.github.io/fm1-emu/) choose **Open .fwsc**. Never flash this file to hardware. |
-| [SHA256SUMS](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/SHA256SUMS) | Checksums for both builds and all five audio demos. |
+| [Hardware 0.5.2](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/ReFACE-OFF-0.5.2-HARDWARE.fwsc) | M-VAVE FM-1 only. The Chrome installer already includes this file. |
+| [Emulator 0.5.2](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/ReFACE-OFF-0.5.2-EMU-ONLY.fwsc) | In [FM1-EMU](https://joakimeriksson.github.io/fm1-emu/) choose **Open .fwsc**. Never flash this file to hardware. |
+| [SHA256SUMS](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/SHA256SUMS) | Checksums for both builds and all five audio demos. |
 
 ## Play
 
@@ -36,9 +36,9 @@ Turn **ALGORITHM** on HOME to switch instruments and **PRESETS** to pick a sound
 
 **Double-tap FX** to lock the punch-in page. Hold a white key to apply an effect to the mix. Release to return to the dry sound. Tap FX or HOME to leave. For a quick accent, hold FX and a white key together.
 
-On the punch-in page turn **ALGORITHM** left for PUNCH or right for TAPE. In the local 0.5.2 preview, TAPE keys 8, 9 and 11 play Fifth, Sway and Chime. Half, Low and Phone remain in PUNCH. The installer and downloads above are still 0.4.0. The four knobs control Mix, Motion, Tone and Fade.
+On the punch-in page turn **ALGORITHM** left for PUNCH or right for TAPE. TAPE keys 8, 9 and 11 play Fifth, Sway and Chime. Half, Low and Phone remain in PUNCH. The four knobs control Mix, Motion, Tone and Fade.
 
-[Hear 0.4.0 TAPE on Classic EP](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Classic-EP.wav) · [Compare the dry take](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Dry.wav) · [Follow the effects by timestamp](CONTROLS.md#tape)
+[Hear 0.5.2 TAPE on Classic EP](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/Tape-Classic-EP.wav) · [Compare the dry take](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/Tape-Dry.wav) · [Follow the effects by timestamp](CONTROLS.md#tape)
 
 ## Thanks
 

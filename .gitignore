@@ -11,4 +11,4 @@ __pycache__/
 *.log
 *.key
 /assets/logo/
-!docs/firmware/ReFACE-OFF-0.4.0-HARDWARE.fwsc
+!docs/firmware/ReFACE-OFF-0.5.2-HARDWARE.fwsc

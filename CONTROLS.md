@@ -2,7 +2,7 @@
 
 [Installer](https://bubbahewitt.github.io/refaceoff-fm1/) · [Pick an instrument](#pick-an-instrument) · [CP](#cp-keys) · [YC](#yc-organ) · [DX](#dx-synth) · [CS](#cs-synth) · [OM](#om-chord-harp) · [Wheels and sustain](#performance-controls)
 
-## Punch-ins in the 0.5.2 preview
+## Punch-ins in 0.5.2
 
 **Double-tap FX** to leave the punch-in page open. Look for **LOCK** in the corner. Hold a white key for an effect and let go to fade back to the clean mix. Tap **FX** or **HOME** once to unlock and return to your previous page. PLAY and REC still work with the page locked.
 
@@ -16,7 +16,7 @@ A single FX tap outside the lock opens your instrument's normal effects immediat
 
 ### TAPE
 
-Run `sh tests/demos.sh` for the updated Classic EP and dry WAVs. Each bar starts clean. The effect comes in after the attack for 1.8 seconds. The last bars are clean again. Times below mark when to listen for the effect, in seconds.
+[Hear all 16 effects](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/Tape-Classic-EP.wav) or [compare the dry take](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/Tape-Dry.wav). Each bar starts clean. The effect comes in after the attack for 1.8 seconds. The last bars are clean again. Times below mark when to listen for the effect, in seconds.
 
 | White key | Display | Listen at | What it does |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The four knobs control the master filter, dust, ducking and track filter.
 
 **Piano release** — Factory CP voices start with HAMR at zero. DAMP now changes how quickly the note fades after release, without adding noise. The first 2.9 milliseconds of each strike are smoothed independently of Attack. The factory release times and attack settings are unchanged. For an older saved patch, tap EDIT twice and set HAMR to zero.
 
-**OM recording** — In Chord Harp, Moon Bells or Soft Wire, arm REC and hold a black key to start a take. Play the chord changes and close the loop with REC on the downbeat. For another pass, record white-key strums over the changes. [Hear chords alone followed by the strum overdub](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/OM-loop.wav). The chord pad has its own step lane, so all four pitch slots remain available for strums. Black keys replace the harmony on the steps you hold them through. Clear the pattern to clear both lanes. The other instruments’ HARP switch maps strum pitches only. The drum rhythm runs independently of recording.
+**OM recording** — In Chord Harp, Moon Bells or Soft Wire, arm REC and hold a black key to start a take. Play the chord changes and close the loop with REC on the downbeat. For another pass, record white-key strums over the changes. [Hear chords alone followed by the strum overdub](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/OM-loop.wav). The chord pad has its own step lane, so all four pitch slots remain available for strums. Black keys replace the harmony on the steps you hold them through. Clear the pattern to clear both lanes. The other instruments’ HARP switch maps strum pitches only. The drum rhythm runs independently of recording.
 
 **Overdub limits** — Each polyphonic step can store four distinct pitches. An additional live note will sound but will not displace a recorded fourth note. Held keys take priority when the loop returns to the same pitch. Save a copy before changing firmware. Older versions cannot play the backing lane.
 
@@ -79,7 +79,7 @@ Turn **ALGORITHM** on HOME to cycle CP → YC → DX → CS → OM. The picker r
 | CS | 44–55 | 12 | Cutoff, resonance, attack, release |
 | OM | 56–58 | 3 | Tone, chord volume, release, reverb |
 
-[Listen to DX, CS and OM](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/DX-CS-OM.wav) in order. Glass EP opens the demo, Warm Pad enters at 2.8 seconds, Chord Harp at 5.7 seconds and the Bossa rhythm at 7.7 seconds.
+[Listen to DX, CS and OM](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/DX-CS-OM.wav) in order. Glass EP opens the demo, Warm Pad enters at 2.8 seconds, Chord Harp at 5.7 seconds and the Bossa rhythm at 7.7 seconds.
 
 ## OM chord harp
 
@@ -101,7 +101,7 @@ Try SYN BRASS, WARM PAD, RING DUST, SYNC RISE and FM PEARL. Tap **EDIT** for wav
 
 ## YC organ
 
-[Hear middle C on each model](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/YC.wav) in program order. These are original voicings inspired by the reface YC.
+[Hear middle C on each model](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/YC.wav) in program order. These are original voicings inspired by the reface YC.
 
 | Program | Sound | Starting drawbars |
 | --- | --- | --- |

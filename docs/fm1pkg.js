@@ -31,9 +31,9 @@ export async function sha256hex(bytes) {
 }
 
 // (Re)FACE OFF changes, 2026-12-22. Accept only the published hardware file.
-export const PRODUCT = "FM-1_940";
-export const PACKAGE = "ReFACE-OFF-0.4.0-HARDWARE.fwsc";
-const SHA256 = "aefc9e614671a0c7d349a997d09f64bfceb97a817e6354e2a48b100deecf540d";
+export const PRODUCT = "FM-1_952";
+export const PACKAGE = "ReFACE-OFF-0.5.2-HARDWARE.fwsc";
+const SHA256 = "913890ce00d6b9d302aea2ce65e96779c45a55d8c62e6f225546230a673070e0";
 
 export async function checkedImage(bytes) {
   if (bytes.length !== 610105 || productOf(bytes) !== PRODUCT || await sha256hex(bytes) !== SHA256) {

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f2ea">
-  <meta name="description" content="Install (Re)FACE OFF 0.4.0 on the M-VAVE FM-1 over USB MIDI. Five instruments, 59 sounds and two banks of live punch-in effects.">
+  <meta name="description" content="Install (Re)FACE OFF 0.5.2 on the M-VAVE FM-1 over USB MIDI. Five instruments, 59 sounds and two banks of live punch-in effects.">
   <title>(Re)FACE OFF · FM-1 firmware installer</title>
   <link rel="icon" href="images/boot.png">
   <link rel="stylesheet" href="style.css">
@@ -19,7 +19,7 @@
   </a>
   <nav aria-label="Project">
     <a href="https://github.com/Bubbahewitt/refaceoff-fm1/blob/main/CONTROLS.md">Controls</a>
-    <a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.4.0">Downloads</a>
+    <a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.5.2">Downloads</a>
     <a href="https://github.com/Bubbahewitt/refaceoff-fm1">GitHub ↗</a>
   </nav>
 </header>
@@ -46,7 +46,7 @@
     <p id="caption" class="mono" aria-live="polite">Press a button to preview a screen</p>
   </section>
   <section class="install" aria-labelledby="install-title">
-    <div class="edition mono">M-VAVE FM-1 <span>v0.4.0</span></div>
+    <div class="edition mono">M-VAVE FM-1 <span>v0.5.2</span></div>
     <h2 id="install-title">Install firmware</h2>
     <ol>
       <li>Open this page in <strong>desktop Chrome</strong>. Close any apps using the FM-1.</li>
@@ -58,7 +58,7 @@
       <progress id="meter" max="100" value="0" aria-label="Installation progress" hidden></progress>
       <p id="detail">Back up important sounds and patterns first. Changing firmware can overwrite saved data.</p>
       <button class="action" id="connect" disabled>Connect FM-1</button>
-      <button class="action" id="install" hidden>Install 0.4.0</button>
+      <button class="action" id="install" hidden>Install 0.5.2</button>
       <button id="cancel" hidden>Cancel</button>
       <noscript>Enable JavaScript in Chrome to connect.</noscript>
     </div>
@@ -73,13 +73,13 @@
     <summary>Connection &amp; recovery</summary>
     <p>Use a direct USB connection. Close other installers, DAWs and MIDI tabs. If you denied access, allow MIDI in Chrome’s site settings and reload. The FM-1 may appear as Clipper or Felucca Update.</p>
     <p>If the transfer stops, keep power connected and wait for the installer to report an error. Reconnect from this page. A compatible loader lets you resume the write. If another updater is active, finish with that updater first.</p>
-    <p>After a completed write, the page checks for <code>FM-1_940</code>. If the reboot times out, reconnect to check the ID before reinstalling. <a href="https://github.com/Bubbahewitt/refaceoff-fm1/issues">Report a problem ↗</a></p>
+    <p>After a completed write, the page checks for <code>FM-1_952</code>. If the reboot times out, reconnect to check the ID before reinstalling. <a href="https://github.com/Bubbahewitt/refaceoff-fm1/issues">Report a problem ↗</a></p>
   </details>
   <details>
     <summary>Downloads &amp; verification</summary>
-    <p>The installer checks the size, firmware ID, SHA-256 and loader of the <a href="firmware/ReFACE-OFF-0.4.0-HARDWARE.fwsc" download>0.4.0 hardware file</a>. Your MIDI data stays in your browser. The update and recovery paths were tested in simulation.</p>
-    <p><a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/ReFACE-OFF-0.4.0-EMU-ONLY.fwsc">Download 0.4.0 for FM1-EMU</a> to try it without hardware. Open <a href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener">FM1-EMU ↗</a>, choose <strong>Open .fwsc</strong> and select the downloaded file. <strong>Never flash EMU-ONLY to an FM-1.</strong></p>
-    <p>Find checksums and audio demos in the <a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.4.0">release downloads</a>.</p>
+    <p>The installer checks the size, firmware ID, SHA-256 and loader of the <a href="firmware/ReFACE-OFF-0.5.2-HARDWARE.fwsc" download>0.5.2 hardware file</a>. Your MIDI data stays in your browser. The update and recovery paths were tested in simulation.</p>
+    <p><a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.5.2/ReFACE-OFF-0.5.2-EMU-ONLY.fwsc">Download 0.5.2 for FM1-EMU</a> to try it without hardware. Open <a href="https://joakimeriksson.github.io/fm1-emu/" target="_blank" rel="noopener">FM1-EMU ↗</a>, choose <strong>Open .fwsc</strong> and select the downloaded file. <strong>Never flash EMU-ONLY to an FM-1.</strong></p>
+    <p>Find checksums and audio demos in the <a href="https://github.com/Bubbahewitt/refaceoff-fm1/releases/tag/v0.5.2">release downloads</a>.</p>
   </details>
 </aside>
 <footer>

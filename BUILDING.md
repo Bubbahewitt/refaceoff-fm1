@@ -38,10 +38,10 @@ python3 tools/build_face_off.py --check
 python3 tools/build_face_off.py
 python3 tools/build_reface_hardware.py
 sh tests/check-packages.sh
-cmp dist/ReFACE-OFF-0.4.0-HARDWARE.fwsc docs/firmware/ReFACE-OFF-0.4.0-HARDWARE.fwsc
+cmp dist/ReFACE-OFF-0.5.2-HARDWARE.fwsc docs/firmware/ReFACE-OFF-0.5.2-HARDWARE.fwsc
 ```
 
-Each build writes a package and a manifest under `dist/`. The emulator build omits the updater. **Never flash EMU-ONLY.** The hardware build includes the update loader and identifies as `FM-1_940`. To simulate an upgrade and rollback, pass a previous hardware package path to `sh tests/check-packages.sh`.
+Each build writes a package and a manifest under `dist/`. The emulator build omits the updater. **Never flash EMU-ONLY.** The hardware build includes the update loader and identifies as `FM-1_952`. To simulate an upgrade and rollback, pass a previous hardware package path to `sh tests/check-packages.sh`.
 
 ## Browser installer
 
