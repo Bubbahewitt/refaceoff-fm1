@@ -10,14 +10,20 @@ const keepOpen = "Keep the FM-1 powered and connected. Leave this tab open until
 let access, updater, device, image, writing = false;
 
 const pads = document.querySelectorAll(".pads button");
+let lastBoot = -Infinity;
+const quote = "I can eat a peach for hours";
 pads.forEach((pad, index) => {
   pad.addEventListener("click", () => {
+    const now = performance.now();
+    const peach = index === 0 && now - lastBoot < 450;
+    lastBoot = index === 0 && !peach ? now : -Infinity;
+    byId("screen").textContent = peach ? quote : "";
     pads.forEach(other => other.setAttribute("aria-pressed", String(other === pad)));
     byId("screen").style.background = index === 6
       ? 'url("images/tape.png") center / cover'
       : 'url("images/station.png") ' + (index % 3) * 50 + '% ' + (index < 3 ? 0 : 100) + '% / 300% 200%';
-    byId("screen").setAttribute("aria-label", pad.dataset.name);
-    byId("caption").textContent = pad.dataset.name + " · FM-1 preview";
+    byId("screen").setAttribute("aria-label", peach ? quote : pad.dataset.name);
+    byId("caption").textContent = peach ? "🍑  Hidden track  ·  60 min+" : pad.dataset.name + " · FM-1 preview";
   });
 });
 
