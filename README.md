@@ -36,9 +36,9 @@ Turn **ALGORITHM** on HOME to switch instruments and **PRESETS** to pick a sound
 
 **Double-tap FX** to lock the punch-in page. Hold a white key to apply an effect to the mix. Release to return to the dry sound. Tap FX or HOME to leave. For a quick accent, hold FX and a white key together.
 
-On the punch-in page turn **ALGORITHM** left for PUNCH or right for TAPE. TAPE starts with 13 new effects plus Half, Low and Phone in their original positions. The four knobs control Mix, Motion, Tone and Fade.
+On the punch-in page turn **ALGORITHM** left for PUNCH or right for TAPE. In the local 0.5.0 preview, TAPE keys 8, 9 and 11 play Fifth, Sway and Chime. Half, Low and Phone remain in PUNCH. The installer and downloads above are still 0.4.0. The four knobs control Mix, Motion, Tone and Fade.
 
-[Hear TAPE on Classic EP](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Classic-EP.wav) · [Compare the dry take](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Dry.wav) · [Follow the effects by timestamp](CONTROLS.md#tape)
+[Hear 0.4.0 TAPE on Classic EP](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Classic-EP.wav) · [Compare the dry take](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Dry.wav) · [Follow the effects by timestamp](CONTROLS.md#tape)
 
 ## Thanks
 

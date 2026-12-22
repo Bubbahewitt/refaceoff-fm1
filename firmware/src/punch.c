@@ -61,12 +61,12 @@ static void punch_start(int32_t id)
 {
     uint32_t beat = beat_samples(), len, ph = clk_samples();
     static const uint8_t DIV[8] = {1, 2, 4, 8, 6, 1, 1, 2};   /* loops: beat / DIV */
-    int32_t fx = punch_core(id);
+    int32_t fx = id;
     punch.cur = (int8_t)id;
     punch.t = punch.lfo = 0;
     if (id >= 16) {
         tp_start(id, beat);
-        if (fx >= 16) return;
+        return;
     }
     len = fx <= PX_HALF ? beat / DIV[fx] : beat;
     if (len > PUNCH_N - 1024u)
@@ -177,7 +177,7 @@ static void punch_process(int32_t *l, int32_t *r, uint32_t n)
     if (punch.cur == PX_GATE)
         punch.gp = (song.playing ? clk_samples() : punch.t) % step;
     {   /* filter sweeps: per block */
-        int32_t fx = punch_core(punch.cur);
+        int32_t fx = punch.cur;
         if (fx == PX_LPF && punch.g > 0)
             punch.cut = punch.cut > (34 << 8) ? punch.cut - 96 : 34 << 8;   /* closes over ~1 s */
         if (fx == PX_HPF && punch.g > 0)
@@ -187,7 +187,7 @@ static void punch_process(int32_t *l, int32_t *r, uint32_t n)
     }
     for (i = 0; i < n; i++) {
         int32_t x = l[i], y = r[i], wl = x, wr = y, m = (x + y) >> 1;
-        int32_t id = punch.cur, fx = punch_core(id);
+        int32_t id = punch.cur, fx = id;
         uint32_t target = want == id && id >= 0 ? 32767u : 0u;
         if (id != TP_FREEZE && !punch_owns(fx, punch.w))                   /* (a held loop keeps its material) */
             *px_slot(punch.w) = (int16_t)clamp(m >> 3, -32768, 32767);
@@ -263,7 +263,6 @@ static void punch_process(int32_t *l, int32_t *r, uint32_t n)
         }
         int32_t gain = punch.g;
         if (id >= 16) {
-            /* At full tone/mix the shared HALF, LOW and PHONE stay bit-exact. */
             int32_t tone = tape.tone >> 8;
             int32_t c = 256 + ((tone * tone * 6652) >> 10);
             if (tone < 100) {

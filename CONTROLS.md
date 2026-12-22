@@ -2,7 +2,7 @@
 
 [Installer](https://bubbahewitt.github.io/refaceoff-fm1/) · [Pick an instrument](#pick-an-instrument) · [CP](#cp-keys) · [YC](#yc-organ) · [DX](#dx-synth) · [CS](#cs-synth) · [OM](#om-chord-harp) · [Wheels and sustain](#performance-controls)
 
-## Punch-ins in 0.4.0
+## Punch-ins in the 0.5.0 preview
 
 **Double-tap FX** to leave the punch-in page open. Look for **LOCK** in the corner. Hold a white key for an effect and let go to fade back to the clean mix. Tap **FX** or **HOME** once to unlock and return to your previous page. PLAY and REC still work with the page locked.
 
@@ -16,7 +16,7 @@ A single FX tap outside the lock opens your instrument's normal effects immediat
 
 ### TAPE
 
-[Listen to all 16 keys on Classic EP](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Classic-EP.wav) or [compare the same performance dry](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/Tape-Dry.wav). Each bar starts clean. The effect comes in after the attack for 1.8 seconds. The last bars are clean again. Times below mark when to listen for the effect, in seconds.
+Run `sh tests/demos.sh` for the updated Classic EP and dry WAVs. Each bar starts clean. The effect comes in after the attack for 1.8 seconds. The last bars are clean again. Times below mark when to listen for the effect, in seconds.
 
 | White key | Display | Listen at | What it does |
 | --- | --- | --- | --- |
@@ -27,10 +27,10 @@ A single FX tap outside the lock opens your instrument's normal effects immediat
 | 5 | Freeze | 12.45 | Loops the sound just before the press. Catch a chord after its attack |
 | 6 | Scatter | 14.85 | Reorders short slices of the last beat or so in stereo |
 | 7 | Mirror | 17.25 | Overlapping reverse swells that follow the live mix |
-| 8 | **Half** | 19.65 | Original half-speed loop |
-| 9 | **Low** | 22.05 | Original closing filter sweep |
+| 8 | **Fifth** | 19.65 | A fifth above the live notes. Motion spreads alternating taps |
+| 9 | **Sway** | 22.05 | Two tempo-synced echoes trade sides. Motion sets pan speed |
 | 10 | Prism | 24.45 | Pitched repeats an octave up, alternating across the speakers |
-| 11 | **Phone** | 26.85 | Original narrow telephone sound |
+| 11 | **Chime** | 26.85 | Stereo ring modulation. Motion tunes the metallic overtones |
 | 12 | Duck | 29.25 | Stereo echoes tuck under louder notes and come forward in the gaps |
 | 13 | Ghost | 31.65 | A short response to new attacks followed by a softer echo |
 | 14 | Bloom | 34.05 | Slow and octave-up layers swell together |
@@ -40,11 +40,11 @@ A single FX tap outside the lock opens your instrument's normal effects immediat
 | Knob | Starting value | What to try |
 | --- | --- | --- |
 | 1 · Mix | 100 | Turn down to blend the effect under the original notes. Zero is dry |
-| 2 · Motion | 50 | Changes the character of the 13 new sounds. Try higher settings for more tape movement, drive or variation. For Freeze, choose a long, medium or short loop before pressing the key |
+| 2 · Motion | 50 | Changes the character of the 16 effects. Try higher settings for more tape movement, drive or variation. For Freeze, choose a long, medium or short loop before pressing the key |
 | 3 · Tone | 100 | Turn down to soften the highs on the effect |
 | 4 · Fade | 0 | Turn up for a slower return to dry, up to about 0.68 seconds. Moving directly to another key stays quick |
 
-Half, Low and Phone use the original processing and positions, and sound identical at the starting settings. For the demo, Fade was set to 32. The TAPE designs draw on [CHOMPI TAPE](https://github.com/CHOMPI-Club/CHOMPI/blob/main/firmware/chompi-tape/code/src/DSPEngine.h#L270-L349) and [TEMPO](https://github.com/CHOMPI-Club/CHOMPI/blob/main/firmware/chompi-tempo/code/src/granularDelay.h#L546-L586). They use the FM-1's existing 0.74 seconds of mono history to create short effects with stereo movement. Freeze can repeat its captured slice for as long as you hold it. Rhythmic effects take the tempo at key-down and use shorter subdivisions at slow tempos.
+Half, Low and Phone remain on PUNCH keys 8, 9 and 11. For the demo, Fade was set to 32. The TAPE designs draw on [CHOMPI TAPE](https://github.com/CHOMPI-Club/CHOMPI/blob/main/firmware/chompi-tape/code/src/DSPEngine.h#L270-L349) and [TEMPO](https://github.com/CHOMPI-Club/CHOMPI/blob/main/firmware/chompi-tempo/code/src/granularDelay.h#L546-L586). They use the FM-1's existing 0.74 seconds of mono history to create short effects with stereo movement. Freeze can repeat its captured slice for as long as you hold it. Rhythmic effects take the tempo at key-down and use shorter subdivisions at slow tempos.
 
 ### Original PUNCH bank
 
@@ -61,7 +61,7 @@ The four knobs control the master filter, dust, ducking and track filter.
 
 ## Live performance
 
-**Piano release** — Factory CP voices start with HAMR at zero. DAMP now changes how quickly the note fades after release, without adding noise. The factory release times and attack settings are unchanged. For an older saved patch, tap EDIT twice and set HAMR to zero.
+**Piano release** — Factory CP voices start with HAMR at zero. DAMP now changes how quickly the note fades after release, without adding noise. The first 2.9 milliseconds of each strike are smoothed independently of Attack. The factory release times and attack settings are unchanged. For an older saved patch, tap EDIT twice and set HAMR to zero.
 
 **OM recording** — In Chord Harp, Moon Bells or Soft Wire, arm REC and hold a black key to start a take. Play the chord changes and close the loop with REC on the downbeat. For another pass, record white-key strums over the changes. [Hear chords alone followed by the strum overdub](https://github.com/Bubbahewitt/refaceoff-fm1/releases/download/v0.4.0/OM-loop.wav). The chord pad has its own step lane, so all four pitch slots remain available for strums. Black keys replace the harmony on the steps you hold them through. Clear the pattern to clear both lanes. The other instruments’ HARP switch maps strum pitches only. The drum rhythm runs independently of recording.
 

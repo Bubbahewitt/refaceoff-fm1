@@ -76,7 +76,7 @@ int main(int argc, char **argv)
     go_home();
     frames(3);
     snap("ep-home");
-    check(!strcmp(STATION_VERSION, "0.4.0") && !strcmp(STATION_NAME, "(Re)FACE OFF"), "(Re)FACE OFF version");
+    check(!strcmp(STATION_VERSION, "0.5.0") && !strcmp(STATION_NAME, "(Re)FACE OFF"), "(Re)FACE OFF version");
     check(ui.home && playing(0) && TSEL->p[P_VOICE] == V_POLY, "Clean boot enters Classic EP in poly mode");
     check(TSEL->p[P_REV] > 0 && !TSEL->p[P_DLY] && !TSEL->p[P_CHOR], "Classic reverb on, delay and chorus off");
     check(!KP_KLIB_COUNT && !KP_IMPORTED_COUNT && !up_count() && NBANK == 59, "59 factory sounds and no imported banks");

@@ -14,12 +14,22 @@ int main(int argc,char **argv){
         vmod_t m={0};
         m.amp0=m.amp1=m.envq15=20000;
         m.pitch16=60*16;m.inc=pitch_inc(m.pitch16);
+        /* Compare to an already-open strike window at the same phase.
+         * The start must be gentle and the signal fully restored by 128. */
+        voice_t reference=a;
+        reference.s[2]=128;
         for(int j=0;j<12;j++){
             int32_t x[CTL]={0},y[CTL]={0};
             if(j==6)a.stage=b.stage=3;
             ep_render(&inst,&a,x,CTL,&m);
             ep_render(&inst,&b,y,CTL,&m);
             if(memcmp(x,y,sizeof x))return 3;
+            int32_t raw[CTL]={0};
+            if(j==6)reference.stage=3;
+            ep_render(&inst,&reference,raw,CTL,&m);
+            if(j==0) for(unsigned k=0;k<CTL;k++)
+                if(abs(x[k])>abs(raw[k])/5+2)return 4;
+            if(j*CTL>=128 && memcmp(raw,x,sizeof x))return 5;
         }
     }
     probe=fopen(argv[1],"wb");

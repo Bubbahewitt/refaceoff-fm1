@@ -16,7 +16,7 @@ def main():
     if face.check_headers():
         raise SystemExit('Generate headers first')
     face.configure()
-    fw.PRODUCT='FM-1_940'
+    fw.PRODUCT='FM-1_950'
     errors=fw.mmio_check()
     if errors:
         raise SystemExit(errors)

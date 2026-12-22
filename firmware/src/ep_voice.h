@@ -25,6 +25,7 @@ static void ep_on(track_t *t,voice_t *v)
     v->ph[0]=v->ph[1]=v->ph[2]=0;
     v->s[0]=v->s[1]=1<<23; /* bell, hammer */
     v->s[3]=0;
+    v->s[2]=0; /* strike age in samples */
     v->s[5]=v->note*17777+v->vel*123;
 }
 static int ep_weight(int row,int k,int power)
@@ -52,7 +53,11 @@ static void ep_render(track_t *t,voice_t *v,int32_t *out,uint32_t n,const vmod_t
     int tone=p[P_E2], strike=vel+(p[P_E4]-64)/2;
     /* Held energy in Q15, freeze the pickup spectrum at key up. */
     if (v->stage==2 || v->stage==1) v->s[3]=m->envq15;
-    int power=clamp(strike*(8500+(v->s[3]*24268>>15))>>15,0,127);
+    /* On the fast factory attack the first control tick used to jump
+     * between two pickup spectra, even with the hammer completely off.
+     * Start with the struck spectrum and leave the amplitude envelope alone. */
+    int energy = v->stage==1 && !p[P_ATK] ? 32768 : v->s[3];
+    int power=clamp(strike*(8500+(energy*24268>>15))>>15,0,127);
     if(model==1) power=power*7/8;
     if(model==2) power=power*3/4;
     int brightness=clamp(128+tone-77,42,182);
@@ -96,6 +101,12 @@ static void ep_render(track_t *t,voice_t *v,int32_t *out,uint32_t n,const vmod_t
             s+=mulq15((int32_t)seed>>16,ha*3);
         }
         s=clamp(s*gain/25,-30000,30000);
+        /* Smooth only the first 2.9 ms. Both ends have zero slope. */
+        if(v->s[2]<128) {
+            int q=v->s[2]++ * 128; /* Q14 */
+            int weight=((q*q>>14)*(49152-2*q))>>14;
+            s=(s*weight)>>14;
+        }
         out[i]+=voice_amp(s,m,i);
         ph+=m->inc; bp+=bi; dp+=di;
     }

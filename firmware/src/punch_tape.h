@@ -4,21 +4,15 @@
  * The UI always passes a physical key (0..15). Only the audio side adds 16. */
 enum {
     TP_WARP = 16, TP_DRIVE, TP_FLUTTER, TP_DRIFT,
-    TP_FREEZE, TP_SCATTER, TP_MIRROR, TP_HALF,
-    TP_LOW, TP_PRISM, TP_PHONE, TP_DUCK,
+    TP_FREEZE, TP_SCATTER, TP_MIRROR, TP_FIFTH,
+    TP_SWAY, TP_PRISM, TP_CHIME, TP_DUCK,
     TP_GHOST, TP_BLOOM, TP_MEMORY, TP_CHAOS
 };
 static const char *const TAPE_KEYS[16] = {
-    "warble", "drive", "flutter", "drift", "freeze", "scatter", "mirror", "half",
-    "low", "prism", "phone", "duck", "ghost", "bloom", "memory", "chaos"
+    "warble", "drive", "flutter", "drift", "freeze", "scatter", "mirror", "fifth",
+    "sway", "prism", "chime", "duck", "ghost", "bloom", "memory", "chaos"
 };
 static volatile uint8_t tape_bank = 1, tape_knob[4] = {100, 50, 100, 0};
-
-static inline int32_t punch_core(int32_t id)
-{
-    if (id == TP_HALF || id == TP_LOW || id == TP_PHONE) return id - 16;
-    return id;
-}
 
 typedef struct {
     uint32_t pos, step;                 /* wrapping Q16 position and signed rate modulo 2^32 */
@@ -63,6 +57,11 @@ static void tp_next(int32_t id)
         delay = 96u + (uint32_t)move * 24u;
         pan = pan / 2;
         break;
+    case TP_FIFTH:                                   /* just fifth above the live notes */
+        step = 98304u;
+        delay = 2u * hop + (uint32_t)move * 42u;
+        pan = pan * move / 100;
+        break;
     case TP_PRISM:                                   /* octave above, with an alternating dotted tap */
         step = 131072u;
         delay = tape.unit * (2u + ((n & 1u) && move > 30));
@@ -86,7 +85,7 @@ static void tp_next(int32_t id)
         break;
     }
     }
-    uint32_t near = step == 131072u ? 2u * hop + 4u : 4u;
+    uint32_t near = (step == 131072u || step == 98304u) ? 2u * hop + 4u : 4u;
     uint32_t far = PUNCH_N - 4u - (step == 0u - 65536u ? 4u * hop : step == 32768u ? hop : 0u);
     if (delay < near) delay = near;
     if (delay > far) delay = far;
@@ -194,6 +193,21 @@ static void tp_sample(int32_t id, int32_t x, int32_t y, int32_t *wl, int32_t *wr
         punch.k = k + 1u == punch.len ? 0u : k + 1u;
         *wl = l * 7 + (x >> 3);
         *wr = l * 7 + (y >> 3);
+        break;
+    }
+    case TP_SWAY: { /* Panned tape taps trade places against a centered dry note. */
+        punch.lfo += 26000u + (uint32_t)move * 2400u;
+        int32_t pan = sine_i(punch.lfo) >> 1;
+        l = ring_raw(w - u);
+        r = ring_raw(w - 3u*u);
+        *wl = (x >> 1) + tp_blend(l,r,16384 + pan) * 6;
+        *wr = (y >> 1) + tp_blend(l,r,16384 - pan) * 6;
+        break;
+    }
+    case TP_CHIME: { /* Quadrature ring modulation, roughly 45 to 550 Hz. */
+        punch.lfo += 4382619u + (uint32_t)(move * move) * 4900u;
+        *wl = (x >> 1) + mulq15(m, sine_i(punch.lfo)) * 6;
+        *wr = (y >> 1) + mulq15(m, sine_i(punch.lfo + 0x40000000u)) * 6;
         break;
     }
     case TP_DUCK: {

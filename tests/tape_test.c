@@ -33,6 +33,7 @@ static void feed(unsigned at, int32_t *l, int32_t *r)
 static void audition(int key, int tempo, int bank, int mute)
 {
     static int32_t original[2][110000];
+    int different = 0;
     int shared = key == PX_HALF || key == PX_LPF || key == PX_TEL;
     reset_punch(bank, tempo);
     if (mute) tape_knob[0] = 0;
@@ -56,11 +57,12 @@ static void audition(int key, int tempo, int bank, int mute)
                     original[0][j+i] = l[i];
                     original[1][j+i] = r[i];
                 } else {
-                    assert(original[0][j+i] == l[i] && original[1][j+i] == r[i]);
+                    different |= original[0][j+i] != l[i] || original[1][j+i] != r[i];
                 }
             }
         }
     }
+    if (shared && bank && !mute) assert(different);
     assert(punch.cur < 0 && punch.g == 0);
     if (!mute) assert(effect > 2000000 && tail > 100000);
 }
@@ -118,8 +120,8 @@ static void splice_check(void)
 static void demo(const char *path, int dry)
 {
     const int keys[] = {-1, TP_WARP, TP_DRIVE, TP_FLUTTER, TP_DRIFT,
-                        TP_FREEZE, TP_SCATTER, TP_MIRROR, TP_HALF,
-                        TP_LOW, TP_PRISM, TP_PHONE, TP_DUCK,
+                        TP_FREEZE, TP_SCATTER, TP_MIRROR, TP_FIFTH,
+                        TP_SWAY, TP_PRISM, TP_CHIME, TP_DUCK,
                         TP_GHOST, TP_BLOOM, TP_MEMORY, TP_CHAOS, -1};
     const int chords[][4] = {{41, 60, 64, 69}, {36, 59, 62, 67}, {38, 57, 60, 65}, {34, 57, 60, 62}};
     const int line[] = {72, 76, 74, 69, 67, 69, 72, 67, 62, 64, 65, 69, 72, 74, 79, 76};
@@ -175,7 +177,7 @@ int main(int argc, char **argv)
     }
     switches();
     splice_check();
-    puts("TAPE 16/16, 4 tempos, zero mix, release, switches, long hold, HALF/LOW/PHONE identical PASS");
+    puts("TAPE 16/16, 4 tempos, zero mix, release, switches, long hold, new TAPE keys distinct from PUNCH PASS");
     if (argc >= 2) demo(argv[1], argc > 2);
     return 0;
 }
